@@ -11,6 +11,18 @@
       ]
     },
     {
+      "source": "/(login|register|forgot-password|reset-password|checkout|buy|profile|track|tracking|admin|en/login|en/register|en/forgot-password|en/reset-password|en/checkout|en/profile|en/track)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/(favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {

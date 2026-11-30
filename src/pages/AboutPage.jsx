@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft, MapPin, Phone, Clock } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { pick } from '../utils/i18n';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import InfoCards from '../components/store/InfoCards';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
@@ -19,6 +20,17 @@ export default function AboutPage() {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showFavoritesModal, setShowFavoritesModal] = useState(false);
+
+  useEffect(() => {
+    const brand = siteSettings?.brandName || 'მატარე';
+    updatePageSeo({
+      title: lang === 'ka' ? `ჩვენ შესახებ — ${brand}` : `About Us — ${brand}`,
+      description: lang === 'ka'
+        ? `${brand} — ქართული საიუველირო სახლის ისტორია, ხელნაკეთი ოქრო და სერტიფიცირებული ბრილიანტები.`
+        : `${brand} — Heritage of fine handcrafted Georgian jewelry, 18K gold and certified diamonds.`,
+      canonicalPath: lang === 'en' ? '/en/about' : '/about',
+    });
+  }, [lang, siteSettings?.brandName]);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-white text-[#141311]">

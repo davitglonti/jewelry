@@ -5,12 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>მატარე — საიუველირო სახლი</title>
     <meta name="description" content="მატარე — ექსკლუზიური ხელნაკეთი საიუველირო ნაკეთობები, უმაღლესი სინჯის ოქრო და სერტიფიცირებული ბრილიანტები." />
+    <link rel="canonical" href="https://www.matare.store/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="image_src" href="/brand-logo.jpg" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="მატარე" />
+    <meta property="og:url" content="https://www.matare.store/" />
     <meta property="og:title" content="მატარე — საიუველირო სახლი" />
     <meta property="og:description" content="ექსკლუზიური ხელნაკეთი საიუველირო ნაკეთობები, უმაღლესი სინჯის ოქრო და სერტიფიცირებული ბრილიანტები." />
     <meta property="og:image" content="https://www.matare.store/brand-logo.jpg" />
@@ -21,37 +28,61 @@
     <meta name="twitter:description" content="ექსკლუზიური ხელნაკეთი საიუველირო ნაკეთობები, უმაღლესი სინჯის ოქრო და სერტიფიცირებული ბრილიანტები." />
     <meta name="twitter:image" content="https://www.matare.store/brand-logo.jpg" />
 
-    <!-- Schema.org JSON-LD -->
+    <!-- Schema.org JSON-LD: WebSite (Site Name & Sitelinks) + JewelryStore -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "JewelryStore",
-      "name": "მატარე",
-      "alternateName": "მატარე საიუველირო სახლი / Matare Jewelry",
-      "url": "https://www.matare.store",
-      "logo": "https://www.matare.store/brand-logo.jpg",
-      "description": "ექსკლუზიური ხელნაკეთი საიუველირო ნაკეთობები, უმაღლესი სინჯის ოქრო და სერტიფიცირებული ბრილიანტები.",
-      "telephone": "+995555000000",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "რუსთაველის გამზ. #24",
-        "addressLocality": "თბილისი",
-        "addressCountry": "GE"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "11:00",
-        "closes": "20:00"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.matare.store/#website",
+          "name": "მატარე",
+          "alternateName": ["MATARE", "matare.store", "მატარე საიუველირო სახლი"],
+          "url": "https://www.matare.store/",
+          "inLanguage": "ka-GE",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://www.matare.store/catalog?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "JewelryStore",
+          "@id": "https://www.matare.store/#organization",
+          "name": "მატარე",
+          "alternateName": "მატარე საიუველირო სახლი / Matare Jewelry",
+          "url": "https://www.matare.store/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.matare.store/favicon-192.png",
+            "width": 192,
+            "height": 192
+          },
+          "image": "https://www.matare.store/brand-logo.jpg",
+          "description": "ექსკლუზიური ხელნაკეთი საიუველირო ნაკეთობები, უმაღლესი სინჯის ოქრო და სერტიფიცირებული ბრილიანტები.",
+          "telephone": "+995555000000",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "რუსთაველის გამზ. #24",
+            "addressLocality": "თბილისი",
+            "addressCountry": "GE"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "11:00",
+            "closes": "20:00"
+          }
+        }
+      ]
     }
     </script>
 

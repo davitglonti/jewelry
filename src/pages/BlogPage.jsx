@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, Clock, Calendar, ArrowRight, BookOpen } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FavoritesModal from '../components/modals/FavoritesModal';
@@ -21,6 +22,17 @@ export default function BlogPage() {
   const [showFavoritesModal, setShowFavoritesModal] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(ALL);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const brand = siteSettings?.brandName || 'მატარე';
+    updatePageSeo({
+      title: lang === 'ka' ? `ბლოგი და რჩევები — ${brand}` : `Journal & Guides — ${brand}`,
+      description: lang === 'ka'
+        ? `${brand}-ს საიუველირო ჟურნალი: ოქროს სინჯები, ბრილიანტის 4C სტანდარტი, ზომის შერჩევა და მოვლის რჩევები.`
+        : `${brand} Jewelry Journal: gold purity, diamond 4C guide, sizing and fine care tips.`,
+      canonicalPath: lang === 'en' ? '/en/blog' : '/blog',
+    });
+  }, [lang, siteSettings?.brandName]);
 
   const siteBlogCats = siteSettings?.blogCategories || ["გიდი", "ოქრო", "ბრილიანტი", "მოვლა", "სტილი"];
   const categories = Array.from(new Set([...siteBlogCats, ...articles.map((a) => a.category).filter(Boolean)]));

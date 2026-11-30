@@ -5,6 +5,7 @@ import {
 import { ALL } from '../constants';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FavoritesModal from '../components/modals/FavoritesModal';
@@ -70,18 +71,20 @@ export default function CatalogPage() {
     const title = lang === "ka"
       ? `საიუველირო კოლექცია & კატალოგი — ${brand}`
       : `Fine Jewelry Collection & Catalog — ${brand}`;
-    document.title = title;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const oldDesc = metaDesc?.getAttribute("content");
     const catalogDesc = lang === "ka"
       ? `${brand}-ს საიუველირო კატალოგი: ექსკლუზიური ოქროს ბეჭდები, საყურეები, ყელსაბამები და სამაჯურები ბრილიანტებით.`
       : `${brand} Jewelry Catalog: Exclusive gold rings, earrings, necklaces, and diamond bracelets.`;
-    if (metaDesc) metaDesc.setAttribute("content", catalogDesc);
+    updatePageSeo({
+      title,
+      description: catalogDesc,
+      canonicalPath: lang === "en" ? "/en/catalog" : "/catalog",
+    });
 
     return () => {
-      document.title = `${brand} — საიუველირო სახლი`;
-      if (metaDesc && oldDesc) metaDesc.setAttribute("content", oldDesc);
+      updatePageSeo({
+        title: `${brand} — საიუველირო სახლი`,
+        canonicalPath: lang === "en" ? "/en" : "/",
+      });
     };
   }, [lang, siteSettings.brandName]);
 

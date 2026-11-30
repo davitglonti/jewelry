@@ -137,6 +137,8 @@ export function StoreProvider({ children }) {
   // 🌟 საიტის ლოგოდან / ფავიკონიდან Favicon-ის დინამიური სინქრონიზაცია
   useEffect(() => {
     const icon = (siteSettings?.faviconUrl || siteSettings?.logoUrl || '').trim();
+    if (!icon) return;
+
     let favicon = document.querySelector('link[rel="icon"]');
     if (!favicon) {
       favicon = document.createElement('link');
@@ -151,13 +153,8 @@ export function StoreProvider({ children }) {
       document.head.appendChild(appleIcon);
     }
 
-    if (icon) {
-      favicon.setAttribute('href', icon);
-      appleIcon.setAttribute('href', icon);
-    } else {
-      favicon.setAttribute('href', '/logo.svg');
-      appleIcon.setAttribute('href', '/logo.svg');
-    }
+    favicon.setAttribute('href', icon);
+    appleIcon.setAttribute('href', icon);
   }, [siteSettings?.faviconUrl, siteSettings?.logoUrl]);
 
   // 🚀 Firebase მონაცემების ჩატვირთვა

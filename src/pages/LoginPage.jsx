@@ -4,6 +4,7 @@ import { Mail, Lock, Eye, EyeOff, LogIn, ArrowLeft, AlertCircle, CheckCircle2, S
 import { useAuth, getAuthErrorMessage } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import PasswordStrengthIndicator from '../components/auth/PasswordStrengthIndicator';
@@ -17,6 +18,17 @@ export default function LoginPage({ initialMode = 'login' }) {
   const redirectTarget = params.get('redirect') || '/';
   const oobCode = params.get('oobCode');
   const actionParam = params.get('mode');
+
+  useEffect(() => {
+    updatePageSeo({
+      title: lang === 'ka' ? 'ავტორიზაცია — მატარე' : 'Sign In — MATARE',
+      canonicalPath: '/',
+      robots: 'noindex, nofollow',
+    });
+    return () => {
+      updatePageSeo({ robots: 'index, follow', canonicalPath: '/' });
+    };
+  }, [lang]);
 
   useEffect(() => {
     if (!authLoading && user && !oobCode) {

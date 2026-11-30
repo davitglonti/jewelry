@@ -4,6 +4,7 @@ import { Eye, EyeOff, ArrowLeft, AlertCircle, ChevronDown } from 'lucide-react';
 import { useAuth, getAuthErrorMessage } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import PasswordStrengthIndicator from '../components/auth/PasswordStrengthIndicator';
@@ -26,6 +27,17 @@ export default function RegisterPage() {
 
   const params = new URLSearchParams(window.location.search);
   const redirectTarget = params.get('redirect') || '/';
+
+  useEffect(() => {
+    updatePageSeo({
+      title: lang === 'ka' ? 'რეგისტრაცია — მატარე' : 'Register — MATARE',
+      canonicalPath: '/',
+      robots: 'noindex, nofollow',
+    });
+    return () => {
+      updatePageSeo({ robots: 'index, follow', canonicalPath: '/' });
+    };
+  }, [lang]);
 
   useEffect(() => {
     if (!authLoading && user) {

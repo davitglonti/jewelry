@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Ruler, MessageCircle, ArrowRight, Home, ChevronRight, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FavoritesModal from '../components/modals/FavoritesModal';
@@ -54,9 +55,13 @@ export default function SizeGuidePage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = lang === "ka"
-      ? `სამკაულების ზომის გზამკვლევი — ${siteSettings.brandName || "მატარე"}`
-      : `Jewelry Sizing Guide — ${siteSettings.brandName || "MATARE"}`;
+    const brand = siteSettings.brandName || "მატარე";
+    updatePageSeo({
+      title: lang === "ka"
+        ? `სამკაულების ზომის გზამკვლევი — ${brand}`
+        : `Jewelry Sizing Guide — ${brand}`,
+      canonicalPath: lang === "en" ? "/en/size-guide" : "/size-guide",
+    });
   }, [lang, siteSettings.brandName]);
 
   const closest = getClosestSize(selectedDiameter);

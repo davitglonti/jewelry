@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ChevronRight, Home } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { navigateTo } from '../utils/navigation';
+import { updatePageSeo } from '../utils/seo';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FaqSection from '../components/store/FaqSection';
@@ -21,11 +22,17 @@ export default function FaqPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const brand = siteSettings?.brandName || "მატარე";
-    document.title = lang === "ka"
-      ? `ხშირად დასმული კითხვები (FAQ) — ${brand}`
-      : `Frequently Asked Questions (FAQ) — ${brand}`;
+    updatePageSeo({
+      title: lang === "ka"
+        ? `ხშირად დასმული კითხვები (FAQ) — ${brand}`
+        : `Frequently Asked Questions (FAQ) — ${brand}`,
+      canonicalPath: lang === "en" ? "/en/faq" : "/faq",
+    });
     return () => {
-      document.title = `${brand} — საიუველირო სახლი`;
+      updatePageSeo({
+        title: `${brand} — საიუველირო სახლი`,
+        canonicalPath: lang === "en" ? "/en" : "/",
+      });
     };
   }, [lang, siteSettings?.brandName]);
 
